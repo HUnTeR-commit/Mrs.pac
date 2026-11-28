@@ -1,7 +1,7 @@
 import java.util.*;
 
 public class PacmanMazeGenerator {
-    private static final int PATH = 0, WALL = 1, GHOST = 2, TELEPORT = 3;
+    public static final int PATH = 0, WALL = 1, GHOST = 2, TELEPORT = 3;
     private final int width, height;
     private final int[][] grid;
     private final Random rand = new Random();
