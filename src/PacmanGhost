@@ -1,0 +1,32 @@
+abstract class PacmanGhost {
+    private int startX;
+    private int startY;
+    private static double NORMAL_SPEED= .75;
+    private GhostState currentState;
+
+    public PacmanGhost(int x, int y) {
+        startX=x;
+        startY=y;
+        currentState = GhostState.SCATTER;
+    }
+
+    public abstract void getChaseTarget(Pacman pacman);
+    public abstract void getScatterTarget();
+    public abstract void reset();
+    public void updateSpeed(double speed){
+        NORMAL_SPEED = speed;
+    }
+    public double getNormalSpeed(){
+        return NORMAL_SPEED;
+    }
+    public GhostState getCurrentState(){
+        return currentState;
+    }
+    public int getStartX(){
+        return startX;
+    }
+    public int getStartY(){
+        return startY;
+    }
+
+}
