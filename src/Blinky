@@ -1,0 +1,52 @@
+import java.awt.*;
+public class Blinky extends PacmanGhost {
+    private int cruiseElroy = 0;
+    private boolean cruiseElroyActive;
+
+
+    public Blinky(int x, int y) {
+        super(x, y);
+    }
+
+    public void activateCruiseElroy(int dotsLeft) {
+        if (dotsLeft <= 10) {
+            cruiseElroy = 2;
+            updateSpeed(super.getNormalSpeed() * 1.10);
+        } else if (dotsLeft <= 20) {
+            cruiseElroy = 1;
+            updateSpeed(super.getNormalSpeed() * 1.05);
+        }
+    }
+
+    public void isCruiseElroyActive() {
+        if (cruiseElroy > 0) {
+            cruiseElroyActive = true;
+        }
+        cruiseElroyActive = false;
+    }
+
+
+    @Override
+    public void getChaseTarget(Pacman pacman) {
+    }
+
+    @Override
+    public void getScatterTarget() {
+
+    }
+
+    @Override
+    public void reset() {
+        cruiseElroy = 0;
+    }
+
+    public void paint(Graphics window) {
+        window.drawString("Blinky ", 50, 150);
+        
+        window.setColor(Color.RED);
+        window.fillOval(getStartX(), getStartY(), getStartX()+20,getStartY()+20);
+        window.setColor(Color.BLACK);
+        window.drawOval(getStartX(), getStartY(), getStartX()+20, getStartY()+20);
+
+    }
+}
