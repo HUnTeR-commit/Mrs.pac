@@ -1,11 +1,32 @@
 import java.awt.*;
+import java.awt.Graphics;
+import java.awt.Graphics2D;
+import java.awt.image.BufferedImage;
+import java.io.File;
+import java.io.IOException;
+import javax.imageio.ImageIO;
+import javax.swing.JPanel;
 public class Blinky extends PacmanGhost {
     private int cruiseElroy = 0;
     private boolean cruiseElroyActive;
+    private double xSpeed;
+    private double ySpeed;
+    private BufferedImage img1;
 
 
-    public Blinky(int x, int y) {
-        super(x, y);
+    public Blinky(int x, int y, int w, int h, double sp) {
+        super(x, y, w, h, sp);
+        xSpeed = sp;
+        ySpeed = sp;
+        try {
+            img1 = ImageIO.read(new File("blinky.png"));
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+
+    }
+    public double getYSpeed(){
+        return ySpeed;
     }
 
     public void activateCruiseElroy(int dotsLeft) {
@@ -25,6 +46,21 @@ public class Blinky extends PacmanGhost {
         cruiseElroyActive = false;
     }
 
+    public void bounce(){
+        if (getX() + getW() > 800 || getX() + getW() < 0){
+            xSpeed = -xSpeed;
+        }
+        if (getY() > 600){
+            ySpeed = 0;
+            xSpeed = 0;
+        }
+        if (getY() + getH() < 0){
+            ySpeed = -ySpeed;
+        }
+
+    }
+
+
 
     @Override
     public void getChaseTarget(Pacman pacman) {
@@ -40,13 +76,17 @@ public class Blinky extends PacmanGhost {
         cruiseElroy = 0;
     }
 
+    public void move() {
+        setX((int) (getX()+xSpeed));
+        setY((int) (getY()+ySpeed));
+    }
+
     public void paint(Graphics window) {
         window.drawString("Blinky ", 50, 150);
-        
-        window.setColor(Color.RED);
-        window.fillOval(getStartX(), getStartY(), getStartX()+20,getStartY()+20);
-        window.setColor(Color.BLACK);
-        window.drawOval(getStartX(), getStartY(), getStartX()+20, getStartY()+20);
+        if (img1 != null) {
+            window.drawImage(img1, getX(), getY(), getW(), getH(), null);
+
+        }
 
     }
 }
